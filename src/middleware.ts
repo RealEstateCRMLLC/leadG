@@ -26,7 +26,10 @@ export default async function middleware(req: NextRequest) {
   const signInUrl = new URL(`${req.nextUrl.basePath || ''}/login`, req.url);
   signInUrl.searchParams.set('callbackUrl', pathname + search);
   const res = NextResponse.redirect(signInUrl);
-  if (req.cookies.has('next-auth.session-token') || req.cookies.has('__Secure-next-auth.session-token')) {
+  if (
+    req.cookies.has('next-auth.session-token') ||
+    req.cookies.has('__Secure-next-auth.session-token')
+  ) {
     for (const name of ['next-auth.session-token', '__Secure-next-auth.session-token']) {
       for (const path of ['/', req.nextUrl.basePath || '/']) {
         res.cookies.set(name, '', { path, maxAge: 0 });
